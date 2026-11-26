@@ -21,7 +21,12 @@
     <div class="container">
         <div class="logo">✦ Starweaver</div>
         <div class="nav-links">
-            <a href="/" style="color:var(--primary);font-weight:600;">← 回到主页</a>
+            <?php if (!$this->is('index')): ?>
+                <a href="/blog/" style="color:var(--primary);font-weight:600;">← 返回博客</a>
+                <a href="/" style="opacity:.75;">⌂ 回到主页</a>
+            <?php else: ?>
+                <a href="/" style="color:var(--primary);font-weight:600;">← 回到主页</a>
+            <?php endif; ?>
         </div>
     </div>
 </nav>
