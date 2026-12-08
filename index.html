@@ -99,7 +99,7 @@
         .page.hero, .main-content { scroll-snap-align: start; scroll-snap-stop: always; }
         .page.hero { height: 100vh; min-height: 100vh; }
         .page-inner {
-            max-width: 1080px; width: 100%;
+            max-width: min(1400px, 78vw); width: 100%;
             background: rgba(255, 255, 255, 0.50);
             -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
             border: 1px solid var(--paper-edge);
@@ -115,7 +115,7 @@
 
         /* ===== 双页摊开（手册核心） ===== */
         .spread {
-            width: 100%; max-width: 1080px;
+            width: 100%; max-width: min(1440px, 76vw);
             display: grid; grid-template-columns: 1fr 2px 1fr;
             background: rgba(255, 255, 255, 0.50);
             -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
@@ -132,7 +132,7 @@
             background: linear-gradient(180deg, rgba(64,96,78,0.10), rgba(64,96,78,0.30), rgba(64,96,78,0.10));
             box-shadow: inset 1px 0 0 rgba(255,255,255,0.5);
         }
-        .page-half { padding: 54px 46px 46px; position: relative; display: flex; flex-direction: column; }
+        .page-half { padding: clamp(36px, 3vw, 58px) clamp(30px, 3vw, 52px); position: relative; display: flex; flex-direction: column; }
 
         .chapter-tag {
             position: absolute; left: 46px; bottom: 20px;
@@ -141,7 +141,7 @@
         }
         .hero-left h1 {
             font-family: var(--calli); font-weight: 400;
-            font-size: 4.7rem; line-height: 1.02; letter-spacing: 0.02em;
+            font-size: clamp(4.7rem, 5.2vw, 6.4rem); line-height: 1.02; letter-spacing: 0.02em;
             color: var(--ink); margin: 14px 0 8px;
         }
         .hero-left .tagline {
@@ -188,13 +188,30 @@
         .hero-socials a:hover { border-color: var(--pin); color: var(--pin); transform: translateY(-2px); }
         .hero-socials svg { width: 17px; height: 17px; }
 
+        /* 持有者贴纸 */
+        .holder { margin-top: auto; display: flex; align-items: flex-end; gap: 18px; padding-top: 26px; }
+        .sticker { width: clamp(112px, 11vw, 158px); transform: rotate(-2.5deg); position: relative; filter: drop-shadow(0 12px 20px rgba(36, 64, 47, 0.22)); }
+        .sticker img { width: 100%; display: block; }
+        .tape { position: absolute; top: -9px; left: 50%; transform: translateX(-50%) rotate(-1.5deg); width: 62px; height: 16px; background: rgba(244, 248, 242, 0.78); border-left: 1px dashed rgba(123, 166, 148, 0.6); border-right: 1px dashed rgba(123, 166, 148, 0.6); }
+        .holder-meta { font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; color: var(--ink-3); line-height: 2; padding-bottom: 4px; }
+        .holder-meta b { display: block; color: var(--ink-2); font-weight: 600; letter-spacing: 0.2em; }
+
         /* 右页：路线图 */
         .hero-right { justify-content: center; }
         .map { width: 100%; max-width: 420px; margin: 0 auto; }
         .map figcaption {
             margin-top: 8px; font-family: var(--mono); font-size: 11px;
-            letter-spacing: 0.16em; color: var(--ink-3); text-align: center;
+            letter-spacing: 0.16em; color: var(--ink-3); text-align: right; padding-right: 200px;
         }
+        .legend { position: absolute; left: clamp(30px, 3vw, 52px); bottom: 16px; display: flex; gap: 16px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; color: var(--ink-3); }
+        .legend span { display: inline-flex; align-items: center; gap: 7px; }
+        .legend i { display: inline-block; }
+        .legend i.line { width: 18px; height: 0; border-top: 2px dashed var(--route); }
+        .legend i.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pin); }
+        .legend i.tag { width: 16px; height: 10px; border: 1px dashed var(--route-dash); border-radius: 2px; background: rgba(255, 255, 255, 0.5); }
+        .stamp { position: absolute; right: clamp(26px, 3vw, 48px); bottom: 18px; transform: rotate(-4deg); border: 2px solid var(--stamp); border-radius: 4px; color: var(--stamp); padding: 7px 13px; text-align: center; opacity: 0.88; }
+        .stamp b { display: block; font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; }
+        .stamp small { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; margin-top: 3px; }
 
         /* 书签提示 */
         .scroll-hint {
@@ -353,7 +370,10 @@
 
             .page { padding: 72px 14px 34px; }
             .page.hero { height: auto; min-height: 100vh; padding: 72px 12px 40px; }
-            .spread { grid-template-columns: 1fr; }
+            .spread { grid-template-columns: 1fr; max-width: 100%; }
+            .page-inner { max-width: 100%; padding: 26px 20px 24px; }
+            .holder { padding-top: 16px; }
+            .chapter-tag { position: static; margin-top: 12px; }
             .gutter { display: none; }
             .page-half { padding: 28px 20px; }
             .hero-left h1 { font-size: 2.7rem; }
@@ -436,6 +456,10 @@
                 <a href="#" title="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
                 <a href="#" title="邮箱"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
             </div>
+            <div class="holder">
+                <div class="sticker"><div class="tape"></div><img src="logo.png" alt="星际织梦"></div>
+                <div class="holder-meta">HOLDER<b>星际织梦</b>手册编号 No.01</div>
+            </div>
             <div class="chapter-tag">FIELD GUIDE · 第一章 · 出发 · P.01</div>
         </div>
         <div class="gutter"></div>
@@ -459,11 +483,22 @@
                         <circle cx="68" cy="452" r="12"/><circle cx="176" cy="268" r="12"/>
                         <circle cx="318" cy="168" r="12"/><circle cx="330" cy="96" r="12"/>
                     </g>
-                    <g font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#40604e" letter-spacing="2">
-                        <text x="92" y="488">出发 · START</text>
-                        <text x="196" y="262">技能营地</text>
-                        <text x="228" y="140">作品高地</text>
-                        <text x="352" y="86">通信站</text>
+                    <g stroke="#9dbfae" stroke-width="1" opacity="0.30" fill="none">
+                        <path d="M 40 50 H 420 M 40 130 H 420 M 40 210 H 420 M 40 290 H 420 M 40 370 H 420 M 40 450 H 420 M 40 530 H 420"/>
+                        <path d="M 60 40 V 520 M 140 40 V 520 M 220 40 V 520 M 300 40 V 520 M 380 40 V 520"/>
+                    </g>
+                    <g stroke="#6b8677" stroke-width="1" opacity="0.5" fill="none">
+                        <path d="M 418 60 h -8 M 418 100 h -8 M 418 140 h -8 M 418 180 h -8 M 418 220 h -8 M 418 260 h -8 M 418 300 h -8 M 418 340 h -8 M 418 380 h -8 M 418 420 h -8 M 418 460 h -8 M 418 500 h -8"/>
+                    </g>
+                    <g font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#40604e" letter-spacing="1">
+                        <rect x="88" y="446" width="104" height="26" rx="3" fill="rgba(244,248,242,0.92)" stroke="#9dbfae" stroke-dasharray="3 3"/>
+                        <text x="102" y="464">01 · 出发</text>
+                        <rect x="204" y="266" width="118" height="26" rx="3" fill="rgba(244,248,242,0.92)" stroke="#9dbfae" stroke-dasharray="3 3"/>
+                        <text x="218" y="284">02 · 技能营地</text>
+                        <rect x="228" y="140" width="118" height="26" rx="3" fill="rgba(244,248,242,0.92)" stroke="#9dbfae" stroke-dasharray="3 3"/>
+                        <text x="242" y="158">03 · 作品高地</text>
+                        <rect x="230" y="52" width="112" height="26" rx="3" fill="rgba(244,248,242,0.92)" stroke="#9dbfae" stroke-dasharray="3 3"/>
+                        <text x="244" y="70">04 · 通信站</text>
                     </g>
                     <g stroke="#6b8677" stroke-width="1" opacity="0.7">
                         <line x1="52" y1="420" x2="52" y2="500"/>
@@ -473,12 +508,17 @@
                     </g>
                     <g transform="translate(120,90)">
                         <circle r="22" fill="none" stroke="#6b8677" stroke-width="1.2"/>
+                        <circle r="30" fill="none" stroke="#6b8677" stroke-width="0.8" opacity="0.6"/>
                         <path d="M0 -14 L5 6 L0 2 L-5 6 Z" fill="#40604e"/>
-                        <text y="-30" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="9" fill="#6b8677" letter-spacing="2">N</text>
+                        <g font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#6b8677" text-anchor="middle">
+                            <text y="-34">N</text><text x="38" y="4">E</text><text y="44">S</text><text x="-38" y="4">W</text>
+                        </g>
                     </g>
                 </svg>
                 <figcaption>路线 · 图针为站点 · 沿路线前进</figcaption>
             </figure>
+            <div class="legend"><span><i class="line"></i>路线</span><span><i class="dot"></i>站点</span><span><i class="tag"></i>页签</span></div>
+            <div class="stamp"><b>星舰驻提瓦特办事处</b><small>已登记 · No.01 · 2026</small></div>
         </div>
     </div>
     <div class="scroll-hint">沿路线前进</div>
