@@ -134,8 +134,8 @@
             position: relative;
         }
         .page.hero, .main-content { scroll-snap-align: start; scroll-snap-stop: always; }
-        .page.hero { display: flex; flex-direction: column; align-items: center;
-            height: auto; min-height: auto; padding: 6.5rem 1.75rem 1.25rem; }
+        .page.hero { display: flex; flex-direction: column; align-items: center; justify-content: center;
+            height: auto; min-height: 100vh; padding: 5rem 1.75rem 0.875rem; }
         .page-inner {
             max-width: min(87.5rem, 78vw); width: 100%;
             background: rgba(255, 255, 255, 0.50);
@@ -172,6 +172,7 @@
             margin-bottom: 1.75rem;
         }
         .page-half { padding: clamp(1.5rem, 2vw, 2.25rem) clamp(1.625rem, 2.4vw, 2.625rem); position: relative; display: flex; flex-direction: column; }
+        .page-half { padding-bottom: clamp(1rem, 1.35vw, 1.5rem); }
 
         .chapter-tag {
             position: absolute; left: 2.875rem; bottom: 1.25rem;
@@ -275,10 +276,10 @@
         /* 书签提示 */
         .scroll-hint { white-space: nowrap;
             grid-column: 1 / -1; justify-self: center;
-            margin: 0.4rem 0 0.9rem; padding: 0; width: auto;
-            font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.24em;
+            margin: 0 0 0.5rem; padding: 0; width: auto;
+            font-family: var(--calli); font-size: 0.9375rem; letter-spacing: 0.08em;
             color: var(--ink-2); background: none; border: 0; box-shadow: none;
-            display: flex; align-items: center; gap: 0.5rem; opacity: 0.9;
+            display: flex; align-items: center; gap: 0.4375rem; opacity: 0.92;
         }
         .scroll-hint::before { content: ''; width: 0.5rem; height: 0.6875rem; opacity: 0.85; background: var(--pin); clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%); }
 
