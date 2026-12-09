@@ -77,12 +77,12 @@
             inset: 0;
             background:
                 linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)),
-                #eef2fb url('bg.jpg?v=5') 100% center / cover no-repeat;
+                #eef2fb url('bg.jpg?v=6') 100% center / cover no-repeat;
             /* 竖屏背景：WebP 优先，2K 超分版 */
             background-image:
                 linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)),
-                image-set(url('bg.webp?v=5') type('image/webp'),
-                          url('bg.jpg?v=5') type('image/jpeg'));
+                image-set(url('bg.webp?v=6') type('image/webp'),
+                          url('bg.jpg?v=6') type('image/jpeg'));
                 background-position: 100% center;
             z-index: 0;
             pointer-events: none;
@@ -91,12 +91,12 @@
             .bg-overlay {
                 background:
                     linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)),
-                    #eef2fb url('bg-h.jpg?v=2') center center / cover no-repeat;
+                    #eef2fb url('bg-h.jpg?v=6') center center / cover no-repeat;
                 /* 支持 image-set 时优先用 WebP（体积约为 JPEG 一半） */
                 background-image:
                     linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)),
-                    image-set(url('bg-h.webp?v=2') type('image/webp'),
-                              url('bg-h.jpg?v=2') type('image/jpeg'));
+                    image-set(url('bg-h.webp?v=6') type('image/webp'),
+                              url('bg-h.jpg?v=6') type('image/jpeg'));
             }
         }
 
